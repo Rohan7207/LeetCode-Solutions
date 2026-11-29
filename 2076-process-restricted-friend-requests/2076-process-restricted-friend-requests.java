@@ -5,39 +5,38 @@ class Solution {
     public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {
         parent = new int[n];
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             parent[i] = i;
         }
 
         int len = requests.length;
         boolean[] res = new boolean[len];
-        for(int i = 0; i < len; i++) {
+        for (int i = 0; i < len; i++) {
             int rootU = find(requests[i][0]);
             int rootV = find(requests[i][1]);
 
             // Case1: Both people already belong to the same component
-            if(rootU == rootV) {
+            if (rootU == rootV) {
                 res[i] = true;
                 continue;
             }
 
             boolean valid = true;
 
-
             // Case2: They belong to different component check every restrictions
-            for(int[] restrict : restrictions) {
+            for (int[] restrict : restrictions) {
                 int rootX = find(restrict[0]);
                 int rootY = find(restrict[1]);
 
                 // Check both {0, 1} and {1, 0} since indirect path is not allowed
-                if((rootX == rootU && rootY == rootV) || (rootX == rootV && rootY == rootU)) {
+                if ((rootX == rootU && rootY == rootV) || (rootX == rootV && rootY == rootU)) {
                     valid = false;
                     break;
                 }
             }
 
             // Merge only if no restriction is violated
-            if(valid) {
+            if (valid) {
                 parent[rootV] = rootU;
                 res[i] = true;
             }
@@ -47,14 +46,13 @@ class Solution {
     }
 
     private int find(int x) {
-        if(parent[x] == x) {
+        if (parent[x] == x) {
             return x;
         }
 
         return parent[x] = find(parent[x]);
     }
 }
-
 
 /*
     0 -> 1,
