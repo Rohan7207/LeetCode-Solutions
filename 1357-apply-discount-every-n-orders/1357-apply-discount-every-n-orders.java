@@ -60,7 +60,6 @@ class Cashier {
             nthCustomer++;
         }
 
-
         return res;
     }
 }
