@@ -1,5 +1,5 @@
 class Cashier {
-    
+
     private int n;
     private int discount;
     private Map<Integer, Integer> map;
@@ -12,20 +12,20 @@ class Cashier {
 
         int len = products.length;
 
-        for(int i = 0; i < len; i++) {
+        for (int i = 0; i < len; i++) {
             map.put(products[i], prices[i]);
         }
     }
-    
+
     public double getBill(int[] product, int[] amount) {
         double res = 0;
 
         int len = product.length;
-        for(int i = 0; i < len; i++) {
+        for (int i = 0; i < len; i++) {
             res += (map.get(product[i]) * amount[i]);
         }
 
-        if(nthCustomer == n) {
+        if (nthCustomer == n) {
             res = res * ((100.0 - discount) / 100);
             nthCustomer = 1;
         } else {
