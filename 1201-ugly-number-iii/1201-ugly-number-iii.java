@@ -1,20 +1,20 @@
 class Solution {
 
     private long ab, ac, bc, abc;
+    private static final long LIMIT = 2_000_000_001L;
 
     public int nthUglyNumber(int n, int a, int b, int c) {
-        // Multiply by 1L since value can be very large
-        ab = getLCM(1L * a, 1L * b);
-        ac = getLCM(1L * a, 1L * c);
-        bc = getLCM(1L * b, 1L * c);
-        abc = getLCM(getLCM(1L * a, 1L * b), 1L * c);
+        ab = getLCM(a, b);
+        ac = getLCM(a, c);
+        bc = getLCM(b, c);
+        abc = getLCM(ab, c);
 
         long l = 1, r = 2_000_000_000L;
         long res = 2_000_000_000L;
-        while(l <= r) {
+        while (l <= r) {
             long mid = l + (r - l) / 2;
 
-            if(countUglyNumbers(mid, a, b, c) >= n) {
+            if (countUglyNumbers(mid, a, b, c) >= n) {
                 res = mid;
                 r = mid - 1;
             } else {
@@ -22,7 +22,7 @@ class Solution {
             }
         }
 
-        return (int) res;  // O(logn)
+        return (int) res; // O(logn)
     }
 
     private long countUglyNumbers(long n, long a, long b, long c) {
@@ -39,21 +39,24 @@ class Solution {
 
     //  O(log(min(a, b)))
     private long getLCM(long a, long b) {
-        if(a == 0 || b == 0) {
-            return 0;
+        long g = gcd(a, b);
+        long x = a / g;
+
+        if (x > LIMIT / b) {
+            return LIMIT;
         }
 
-        return Math.abs(a / gcd(a, b)) * Math.abs(b);
+        return x * b;
     }
 
     private long gcd(long a, long b) {
-        while(b != 0) {
+        while (b != 0) {
             long temp = a % b;
             a = b;
             b = temp;
         }
 
-        return Math.abs(a);
+        return a;
     }
 }
 
