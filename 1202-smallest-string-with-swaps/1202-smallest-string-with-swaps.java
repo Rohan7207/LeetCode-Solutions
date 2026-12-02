@@ -7,21 +7,21 @@ class Solution {
         int n = s.length();
 
         parent = new int[n];
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             parent[i] = i;
         }
 
         rank = new int[n];
 
         // Form the components of transitive pairs
-        for(List<Integer> pair : pairs) {
+        for (List<Integer> pair : pairs) {
             union(pair.get(0), pair.get(1));
         }
 
         // Store this individual component info in map as Key: parent Values: indices of components
         Map<Integer, List<Integer>> map = new HashMap<>();
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             // Find root idx node of that component and add as values in list
             int root = find(i);
 
@@ -29,13 +29,13 @@ class Solution {
         }
 
         char[] res = new char[n];
-        for(Map.Entry<Integer, List<Integer>> entry : map.entrySet()) {
+        for (Map.Entry<Integer, List<Integer>> entry : map.entrySet()) {
             Integer root = entry.getKey();
             List<Integer> indices = entry.getValue();
 
             // Add current component indices in sb
             StringBuilder sb = new StringBuilder();
-            for(Integer idx : indices) {
+            for (Integer idx : indices) {
                 sb.append(s.charAt(idx));
             }
 
@@ -47,7 +47,7 @@ class Solution {
             sb.append(chars);
 
             // Set this sorted characters in res using idx of indices
-            for(int k = 0; k < indices.size(); k++) {
+            for (int k = 0; k < indices.size(); k++) {
                 int idx = indices.get(k);
 
                 res[idx] = sb.charAt(k);
@@ -58,7 +58,7 @@ class Solution {
     }
 
     private int find(int x) {
-        if(parent[x] == x) {
+        if (parent[x] == x) {
             return x;
         }
 
@@ -69,13 +69,13 @@ class Solution {
         int rootX = find(x);
         int rootY = find(y);
 
-        if(rootX == rootY) {
+        if (rootX == rootY) {
             return;
         }
 
-        if(rank[rootX] > rank[rootY]) {
+        if (rank[rootX] > rank[rootY]) {
             parent[rootY] = parent[rootX];
-        } else if(rank[rootX] < rank[rootY]) {
+        } else if (rank[rootX] < rank[rootY]) {
             parent[rootX] = parent[rootY];
         } else {
             parent[rootX] = parent[rootY];
