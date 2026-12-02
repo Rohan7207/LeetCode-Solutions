@@ -53,6 +53,7 @@ class Solution {
                 res[idx] = sb.charAt(k);
             }
         }
+        
         return new String(res);
     }
 
