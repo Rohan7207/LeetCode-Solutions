@@ -68,7 +68,6 @@ class Solution {
         for (int i = 0; i < len; i++) {
             res[i] = resList.get(i);
         }
-
         return res;
     }
 
