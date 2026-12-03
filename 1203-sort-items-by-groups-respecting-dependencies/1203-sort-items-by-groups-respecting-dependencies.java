@@ -1,8 +1,8 @@
 class Solution {
     public int[] sortItems(int n, int m, int[] group, List<List<Integer>> beforeItems) {
         // Assign new group for loners who doesn't belong to any groups
-        for(int i = 0; i < n; i++) {
-            if(group[i] == -1) {
+        for (int i = 0; i < n; i++) {
+            if (group[i] == -1) {
                 group[i] = m++;
             }
         }
@@ -10,32 +10,32 @@ class Solution {
         // Make itemGraph and itemIndegree
         List<List<Integer>> itemGraph = new ArrayList<>();
         int[] itemIndegree = new int[n];
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             itemGraph.add(new ArrayList<>());
         }
 
         // Make groupGraph and groupIndegree
         List<List<Integer>> groupGraph = new ArrayList<>();
         int[] groupIndegree = new int[m];
-        for(int i = 0; i < m; i++) {
+        for (int i = 0; i < m; i++) {
             groupGraph.add(new ArrayList<>());
         }
 
         // Fill this graphs and indegrees
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
 
-            for(int prev : beforeItems.get(i)) {
+            for (int prev : beforeItems.get(i)) {
                 // Means current i should come before this prev, prev --> i
-                itemGraph.get(prev).add(i);  
+                itemGraph.get(prev).add(i);
                 itemIndegree[i]++;
 
                 // If they does not belong same group then group prev should come before current group i
-                if(group[i] != group[prev]) {
+                if (group[i] != group[prev]) {
                     int prevItemGroup = group[prev];
                     int currItemGroup = group[i];
 
                     // prevItemGroup --> currItemGroup 
-                    groupGraph.get(prevItemGroup).add(currItemGroup); 
+                    groupGraph.get(prevItemGroup).add(currItemGroup);
                     groupIndegree[currItemGroup]++;
                 }
             }
@@ -48,7 +48,7 @@ class Solution {
         Map<Integer, List<Integer>> groupToItemsInOrder = new HashMap<>();
 
         // Iterate in each items in itemOrder and insert in its correct group
-        for(int item : itemOrder) {
+        for (int item : itemOrder) {
             // Get group of current item
             int itemGroup = group[item];
 
@@ -57,15 +57,15 @@ class Solution {
 
         List<Integer> resList = new ArrayList<>();
         // Iterate in each group and add its values in list
-        for(int g : groupOrder) {
-            if(groupToItemsInOrder.containsKey(g)) {
+        for (int g : groupOrder) {
+            if (groupToItemsInOrder.containsKey(g)) {
                 resList.addAll(groupToItemsInOrder.get(g));
             }
-        }   
+        }
 
         int len = resList.size();
         int[] res = new int[len];
-        for(int i = 0; i < len; i++) {
+        for (int i = 0; i < len; i++) {
             res[i] = resList.get(i);
         }
 
@@ -75,23 +75,23 @@ class Solution {
     private List<Integer> topoSort(List<List<Integer>> adj, int[] indegree) {
         Queue<Integer> q = new LinkedList<>();
 
-        for(int i = 0; i < adj.size(); i++) {
-            if(indegree[i] == 0) {
+        for (int i = 0; i < adj.size(); i++) {
+            if (indegree[i] == 0) {
                 q.offer(i);
             }
         }
 
         List<Integer> res = new ArrayList<>();
-        while(!q.isEmpty()) {
-            
+        while (!q.isEmpty()) {
+
             int u = q.peek();
             q.poll();
             res.add(u);
 
-            for(int v : adj.get(u)) {
+            for (int v : adj.get(u)) {
                 indegree[v]--;
 
-                if(indegree[v] == 0) {
+                if (indegree[v] == 0) {
                     q.offer(v);
                 }
             }
