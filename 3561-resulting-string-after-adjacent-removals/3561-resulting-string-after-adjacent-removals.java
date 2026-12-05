@@ -7,8 +7,10 @@ class Solution {
             char ch = s.charAt(i);
 
             if (sb.length() != 0) {
+
                 int prevIdx = sb.length() - 1;
                 int diff = Math.abs(sb.charAt(prevIdx) - ch);
+
                 if (diff == 1 || diff == 25) {
                     sb.deleteCharAt(prevIdx);
                     continue;
