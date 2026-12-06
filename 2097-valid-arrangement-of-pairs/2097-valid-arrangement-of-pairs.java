@@ -29,26 +29,12 @@ class Solution {
 
         // Start the dfs
         List<Integer> eulerPath = new ArrayList<>();
-        Stack<Integer> st = new Stack<>();
-        st.push(startNode);
-
-        while(!st.isEmpty()) {
-            int curr = st.peek();
-
-            List<Integer> neighbours = adj.get(curr);
-
-            if(neighbours != null && !neighbours.isEmpty()) {
-                int neigh = neighbours.remove(neighbours.size() - 1);
-
-                st.push(neigh);
-            } else {
-                eulerPath.add(curr);
-                st.pop();
-            }
-        }
+        
+        dfs(startNode, adj, eulerPath);
 
         // Reverse the eulerPath to get correct order and build result
         Collections.reverse(eulerPath);
+
         int[][] res = new int[n][2];
         for(int i = 0; i < eulerPath.size() - 1; i++) {
             res[i][0] = eulerPath.get(i);
@@ -57,7 +43,85 @@ class Solution {
 
         return res;
     }
+
+    private void dfs(int curr, Map<Integer, List<Integer>> adj, List<Integer> eulerPath) {
+        
+        List<Integer> neighbours = adj.get(curr);
+
+        while(neighbours != null && !neighbours.isEmpty()) {
+            int neigh = neighbours.remove(neighbours.size() - 1);
+
+            dfs(neigh, adj, eulerPath);
+        }
+
+        eulerPath.add(curr);
+    }
 }
+
+/*
+    Iterative dfs using st
+    class Solution {
+        public int[][] validArrangement(int[][] pairs) {
+            int n = pairs.length;
+            Map<Integer, List<Integer>> adj = new HashMap<>();
+            Map<Integer, Integer> inDegree = new HashMap<>();
+            Map<Integer, Integer> outDegree = new HashMap<>();
+
+            // Build adjacency list, indegree and outdegree of graph
+            for(int[] pair : pairs) {
+                int u = pair[0];
+                int v = pair[1];
+
+                adj.computeIfAbsent(u, k -> new ArrayList<>()).add(v);
+
+                outDegree.put(u, outDegree.getOrDefault(u, 0) + 1);
+                inDegree.put(v, inDegree.getOrDefault(v, 0) + 1);
+            }
+
+            // Find the StartNode of the Euler Path
+            int startNode = pairs[0][0];
+
+            for (int node : adj.keySet()) {
+                if (outDegree.getOrDefault(node, 0)
+                        - inDegree.getOrDefault(node, 0) == 1) {
+                    startNode = node;
+                    break;
+                }
+            }
+
+            // Start the dfs
+            List<Integer> eulerPath = new ArrayList<>();
+            Stack<Integer> st = new Stack<>();
+            st.push(startNode);
+
+            while(!st.isEmpty()) {
+                int curr = st.peek();
+
+                List<Integer> neighbours = adj.get(curr);
+
+                if(neighbours != null && !neighbours.isEmpty()) {
+                    int neigh = neighbours.remove(neighbours.size() - 1);
+
+                    st.push(neigh);
+                } else {
+                    eulerPath.add(curr);
+                    st.pop();
+                }
+            }
+
+            // Reverse the eulerPath to get correct order and build result
+            Collections.reverse(eulerPath);
+            int[][] res = new int[n][2];
+            for(int i = 0; i < eulerPath.size() - 1; i++) {
+                res[i][0] = eulerPath.get(i);
+                res[i][1] = eulerPath.get(i + 1);
+            }
+
+            return res;
+        }
+    }
+
+*/
 
 /*
     This problem is related to Euler Path Graph, lets see how it is related to answer this questions.
