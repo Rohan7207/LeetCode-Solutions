@@ -6,7 +6,7 @@ class Solution {
         Map<Integer, Integer> outDegree = new HashMap<>();
 
         // Build adjacency list, indegree and outdegree of graph
-        for(int[] pair : pairs) {
+        for (int[] pair : pairs) {
             int u = pair[0];
             int v = pair[1];
 
@@ -29,14 +29,14 @@ class Solution {
 
         // Start the dfs
         List<Integer> eulerPath = new ArrayList<>();
-        
+
         dfs(startNode, adj, eulerPath);
 
         // Reverse the eulerPath to get correct order and build result
         Collections.reverse(eulerPath);
 
         int[][] res = new int[n][2];
-        for(int i = 0; i < eulerPath.size() - 1; i++) {
+        for (int i = 0; i < eulerPath.size() - 1; i++) {
             res[i][0] = eulerPath.get(i);
             res[i][1] = eulerPath.get(i + 1);
         }
@@ -45,10 +45,10 @@ class Solution {
     }
 
     private void dfs(int curr, Map<Integer, List<Integer>> adj, List<Integer> eulerPath) {
-        
+
         List<Integer> neighbours = adj.get(curr);
 
-        while(neighbours != null && !neighbours.isEmpty()) {
+        while (neighbours != null && !neighbours.isEmpty()) {
             int neigh = neighbours.remove(neighbours.size() - 1);
 
             dfs(neigh, adj, eulerPath);
