@@ -4,25 +4,25 @@ class Solution {
         char[] s = hamsters.toCharArray();
         int count = 0;
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
 
-            if(s[i] == '.' || s[i] == 'B') {
+            if (s[i] == '.' || s[i] == 'B') {
                 continue;
             }
 
             // Already fed
-            if((i > 0 && s[i - 1] == 'B') || (i < n - 1 && s[i + 1] == 'B')) {
+            if ((i > 0 && s[i - 1] == 'B') || (i < n - 1 && s[i + 1] == 'B')) {
                 continue;
             }
 
             // Prefer placing bucket on the right
-            if(i < n - 1 && s[i + 1] == '.') {
+            if (i < n - 1 && s[i + 1] == '.') {
                 s[i + 1] = 'B';
                 count++;
             }
 
             // Otherwise place bucket on the left
-            else if(i > 0 && s[i - 1] == '.') {
+            else if (i > 0 && s[i - 1] == '.') {
                 s[i - 1] = 'B';
                 count++;
             }
@@ -36,7 +36,6 @@ class Solution {
         return count;
     }
 }
-
 
 /*
  .hh.hh.
@@ -151,4 +150,3 @@ class Solution {
             return -1;
         }
 */
-
