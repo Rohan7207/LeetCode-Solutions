@@ -5,7 +5,7 @@ class Solution {
         int count = 0;
 
         for (int i = 0; i < n; i++) {
-            if(s[i] == 'H') {
+            if (s[i] == 'H') {
                 // Already fed
                 if (i > 0 && s[i - 1] == 'B') {
                     continue;
