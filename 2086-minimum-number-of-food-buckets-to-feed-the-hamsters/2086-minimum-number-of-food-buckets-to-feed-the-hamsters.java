@@ -11,7 +11,7 @@ class Solution {
             }
 
             // Already fed
-            if ((i > 0 && s[i - 1] == 'B') || (i < n - 1 && s[i + 1] == 'B')) {
+            if (i > 0 && s[i - 1] == 'B') {
                 continue;
             }
 
@@ -36,6 +36,20 @@ class Solution {
         return count;
     }
 }
+
+/*
+    In above code checking right is B is not necessary we can only check left
+    // Already fed
+    if ((i > 0 && s[i - 1] == 'B') || (i < n - 1 && s[i + 1] == 'B')) {
+        continue;
+    }
+
+    // This is fine bcz we are placing B from left to right
+    // Already fed
+    if (i > 0 && s[i - 1] == 'B') {
+        continue;
+    }
+*/
 
 /*
  .hh.hh.
