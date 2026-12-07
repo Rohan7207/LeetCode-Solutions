@@ -5,31 +5,28 @@ class Solution {
         int count = 0;
 
         for (int i = 0; i < n; i++) {
+            if(s[i] == 'H') {
+                // Already fed
+                if (i > 0 && s[i - 1] == 'B') {
+                    continue;
+                }
 
-            if (s[i] == '.' || s[i] == 'B') {
-                continue;
-            }
+                // Prefer placing bucket on the right
+                if (i < n - 1 && s[i + 1] == '.') {
+                    s[i + 1] = 'B';
+                    count++;
+                }
 
-            // Already fed
-            if (i > 0 && s[i - 1] == 'B') {
-                continue;
-            }
+                // Otherwise place bucket on the left
+                else if (i > 0 && s[i - 1] == '.') {
+                    s[i - 1] = 'B';
+                    count++;
+                }
 
-            // Prefer placing bucket on the right
-            if (i < n - 1 && s[i + 1] == '.') {
-                s[i + 1] = 'B';
-                count++;
-            }
-
-            // Otherwise place bucket on the left
-            else if (i > 0 && s[i - 1] == '.') {
-                s[i - 1] = 'B';
-                count++;
-            }
-
-            // Cannot feed this hamster
-            else {
-                return -1;
+                // Cannot feed this hamster
+                else {
+                    return -1;
+                }
             }
         }
 
