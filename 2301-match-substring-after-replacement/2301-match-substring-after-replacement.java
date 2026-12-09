@@ -1,3 +1,39 @@
+// Problem: Match Substring After Replacement
+// Link: https://leetcode.com/problems/match-substring-after-replacement/?envType=daily-question&envId=2026-12-08
+// Difficulty: Hard
+
+// Approach:
+//
+// 1. We need to find whether `sub` can match any substring of `s`
+//    having exactly the same length.
+//
+// 2. First, build a HashMap<Character, Set<Character>> to store
+//    replacement mappings.
+//    - Key: Original character from sub.
+//    - Value: Characters that can replace it.
+//
+// 3. Try every possible starting index `i` in s.
+//    Since the window length is m, iterate from 0 to n - m.
+//
+// 4. For each starting index, compare the characters of the window
+//    with the corresponding characters of sub.
+//
+// 5. For every character pair:
+//    - If both characters are equal, continue.
+//    - Otherwise, check whether the character in s is an allowed
+//      replacement for the character in sub.
+//    - If neither condition is satisfied, this window is invalid.
+//
+// 6. If all m characters match, return true.
+//
+// 7. If no window matches, return false.
+
+// T.C: O(k + (n - m + 1) * m)
+//      k = number of mappings
+//
+// S.C: O(k) for storing the replacement mappings
+
+
 class Solution {
     public boolean matchReplacement(String s, String sub, char[][] mappings) {
         int n = s.length();
@@ -33,52 +69,3 @@ class Solution {
         return false;
     }
 }
-
-/*
-    // My own attempt to solve with one hint of leetcode, but implementation was wrong, unnecessarily, used the StringBuilder
-    class Solution {
-        public boolean matchReplacement(String s, String sub, char[][] mappings) {
-            int n = s.length();
-            int m = sub.length();
-            Map<Character, List<Character>> map = new HashMap<>();
-
-            for(char[] mapping : mappings) {
-                map.computeIfAbsent(mapping[0], k -> new ArrayList<>()).add(mapping[1]);
-            }
-
-            StringBuilder sb = new StringBuilder(sub);
-            boolean flag = false;
-            for(int i = 0; i < n; i++) {
-                int idx = i;
-                for(int j = 0; j < m; j++) {
-                    char ch = s.charAt(idx);
-                    char subCh = sb.charAt(j);
-                    if(s.charAt(idx) == sb.charAt(j)) {
-                        idx++;
-                    } else if(map.containsKey(sb.charAt(j))) {
-                        List<Character> chars = map.get(sb.charAt(j));
-
-                        for(int k = 0; k < chars.size(); k++) {
-                            sb.replace(j, j + 1, (chars.get(k)).toString());
-
-                            if(s.contains(sb.toString())) {
-                                flag = true;
-                                break;
-                            }
-                        }
-
-                        idx++;
-                    } else {
-                        break;
-                    }
-
-                    if(flag) {
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
-    }
-*/
