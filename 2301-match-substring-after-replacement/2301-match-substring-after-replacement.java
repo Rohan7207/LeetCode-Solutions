@@ -4,28 +4,28 @@ class Solution {
         int m = sub.length();
         Map<Character, Set<Character>> map = new HashMap<>();
 
-        for(char[] mapping : mappings) {
+        for (char[] mapping : mappings) {
             map.computeIfAbsent(mapping[0], k -> new HashSet<>()).add(mapping[1]);
         }
 
-        for(int i = 0; i <= n - m; i++) {
+        for (int i = 0; i <= n - m; i++) {
             boolean flag = true;
 
-            for(int j = 0; j < m; j++) {
+            for (int j = 0; j < m; j++) {
                 char sCh = s.charAt(i + j);
                 char subCh = sub.charAt(j);
 
-                if(sCh == subCh) {
+                if (sCh == subCh) {
                     continue;
-                } 
-                
-                if(!map.containsKey(subCh) || !map.get(subCh).contains(sCh)) {
+                }
+
+                if (!map.containsKey(subCh) || !map.get(subCh).contains(sCh)) {
                     flag = false;
                     break;
                 }
             }
 
-            if(flag) {
+            if (flag) {
                 return true;
             }
         }
