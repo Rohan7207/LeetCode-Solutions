@@ -5,10 +5,10 @@ class Solution {
 
         int sum = 0;
         int left = 0;
-        for(int right = 0; right < n; right++) {
+        for (int right = 0; right < n; right++) {
             sum += nums[right];
 
-            while(sum >= target) {
+            while (sum >= target) {
                 res = Math.min(res, right - left + 1);
 
                 sum -= nums[left];
