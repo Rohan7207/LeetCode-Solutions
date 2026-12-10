@@ -11,13 +11,12 @@ class Solution {
             int u = operation[0];
             int v = operation[1];
 
-            if (map.containsKey(u)) {
-                int idx = map.get(u);
+            int idx = map.get(u);
 
-                nums[idx] = v;
+            nums[idx] = v;
 
-                map.put(v, map.remove(u));
-            }
+            map.remove(u);
+            map.put(v, idx);
         }
 
         return nums;
