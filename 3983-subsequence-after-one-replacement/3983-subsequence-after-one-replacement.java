@@ -1,6 +1,5 @@
 class Solution {
     public boolean canMakeSubsequence(String s, String t) {
-        boolean canReplace = true;
         int n = s.length();
         int m = t.length();
 
@@ -8,6 +7,7 @@ class Solution {
         Arrays.fill(left, m);
 
         int[] latest = new int[n];
+        Arrays.fill(latest, -1);
 
         int j = 0;
         for (int i = 0; i < n; i++) {
