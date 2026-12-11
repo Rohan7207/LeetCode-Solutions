@@ -10,13 +10,13 @@ class Solution {
         int[] latest = new int[n];
 
         int j = 0;
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             char ch = s.charAt(i);
 
-            while(j < m) {
+            while (j < m) {
                 char tCh = t.charAt(j);
 
-                if(ch == tCh) {
+                if (ch == tCh) {
                     left[i] = j;
                     j++;
                     break;
@@ -27,13 +27,13 @@ class Solution {
         }
 
         j = m - 1;
-        for(int i = n - 1; i >= 0; i--) {
+        for (int i = n - 1; i >= 0; i--) {
             char ch = s.charAt(i);
 
-            while(j >= 0) {
+            while (j >= 0) {
                 char tCh = t.charAt(j);
 
-                if(ch == tCh) {
+                if (ch == tCh) {
                     latest[i] = j;
                     j--;
                     break;
@@ -42,7 +42,6 @@ class Solution {
                 j--;
             }
         }
-
 
         for (int i = 0; i < n; i++) {
             int prefixEnd = (i == 0) ? -1 : left[i - 1];
