@@ -14,7 +14,7 @@ class Solution {
             }
         }
 
-        return max1 * max2 * 100000;
+        return max1 * max2 * 100000L;
     }
 }
 
