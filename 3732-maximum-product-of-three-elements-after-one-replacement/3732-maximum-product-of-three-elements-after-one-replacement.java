@@ -1,3 +1,40 @@
+// Problem: Maximum Product of Three Elements After One Replacement
+// Link: https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/?envType=daily-question&envId=2026-12-12
+// Difficulty: Medium
+
+// Approach:
+//
+// 1. The problem allows choosing two elements and multiplying
+//    their product by 10^5.
+//
+// 2. Initially, we might think we need four variables:
+//    - Two smallest values (min1, min2).
+//    - Two largest values (max1, max2).
+//
+// 3. This is because the maximum product of two numbers can come from:
+//    - Two large positive numbers.
+//    - Two large negative numbers (their product is positive).
+//
+// 4. Instead of handling these cases separately, observe that
+//    the product of two numbers with the largest absolute values
+//    gives the maximum possible product.
+//
+// 5. Traverse the array and maintain:
+//    - max1: Largest absolute value.
+//    - max2: Second-largest absolute value.
+//
+// 6. For every number:
+//    - Convert it to its absolute value.
+//    - If it is greater than max1, move max1 into max2.
+//    - Otherwise, if it is greater than or equal to max2,
+//      update max2.
+//
+// 7. Return max1 * max2 * 10^5.
+
+// T.C.: O(n)
+// S.C.: O(1)
+
+
 class Solution {
     public long maxProduct(int[] nums) {
         long res = 0;
@@ -20,11 +57,3 @@ class Solution {
         return res;
     }
 }
-
-/*
-    First I thought of removing four variables min1, min2, max1, max2
-
-    - Handle zero case seperatley
-    - If min1 * min2 is max/greater than max1 * max2, then I return min1 * min2 * 10 ^ 5 provided min1 * min2 > 0, if not handle negative cases, else use max1 * max2 and do same thing
-    - But this approach has lot of cases to cover and handle every edge case, so I took a hint of seeing that this approach need more handling and don't know whether it is correct approach for this problem, So I took a hint of leetcode which says that the ans is always the product  of two maximum of array and 10 ^ 5, and when I dry run using this example then I thought why didn't I think of this approach. So, take two max(abs(nums)) and return max1 * max2 * 10 ^ 5;
-*/
