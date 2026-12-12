@@ -72,6 +72,10 @@ class Solution {
                 j++;
             }
 
+            if(j == m) {
+                break;
+            }
+
             left[i] = j + 1;
             j++;
         }
@@ -80,6 +84,10 @@ class Solution {
         for(int i = n - 1; i >= 0; i--) {
             while(j > 0 && s.charAt(i) != t.charAt(j)) {
                 j--;
+            }
+
+            if(j == 0) {
+                break;
             }
 
             right[i] = j - 1;
