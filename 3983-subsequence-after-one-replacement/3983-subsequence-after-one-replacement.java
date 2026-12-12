@@ -67,12 +67,12 @@ class Solution {
         Arrays.fill(right, -1);
 
         int j = 0;
-        for(int i = 0; i < n; i++) {
-            while(j < m && s.charAt(i) != t.charAt(j)) {
+        for (int i = 0; i < n; i++) {
+            while (j < m && s.charAt(i) != t.charAt(j)) {
                 j++;
             }
 
-            if(j == m) {
+            if (j == m) {
                 break;
             }
 
@@ -81,12 +81,12 @@ class Solution {
         }
 
         j = m - 1;
-        for(int i = n - 1; i >= 0; i--) {
-            while(j > 0 && s.charAt(i) != t.charAt(j)) {
+        for (int i = n - 1; i >= 0; i--) {
+            while (j > 0 && s.charAt(i) != t.charAt(j)) {
                 j--;
             }
 
-            if(j == 0) {
+            if (j == 0) {
                 break;
             }
 
@@ -94,11 +94,11 @@ class Solution {
             j--;
         }
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             int leftFree = (i == 0 ? 0 : left[i - 1]);
             int rightFree = (i == n - 1 ? m - 1 : right[i + 1]);
 
-            if(leftFree <= rightFree) {
+            if (leftFree <= rightFree) {
                 return true;
             }
         }
@@ -106,7 +106,6 @@ class Solution {
         return false;
     }
 }
-
 
 // T.C.: O(n + m)
 // S.C.: O(n)
