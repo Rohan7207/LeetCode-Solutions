@@ -3,7 +3,7 @@ class Solution {
         char[] st = s.toCharArray();
         int n = st.length;
 
-        for(int i = 1; i < n; i += 2) {
+        for (int i = 1; i < n; i += 2) {
             st[i] = (char) (st[i - 1] + st[i] - '0');
         }
 
