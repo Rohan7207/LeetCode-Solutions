@@ -1,5 +1,5 @@
 // Problem: Replace All Digits with Characters
-// Link: https://leetcode.com/problems/replace-all-digits-with-characters/?envType=daily-question&envId=2026-12-11
+// Link: https://leetcode.com/problems/replace-all-digits-with-characters/?envType=daily-question&envId=2026-12-13
 // Difficulty: Easy
 
 // Approach:
