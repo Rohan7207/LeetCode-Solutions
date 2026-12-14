@@ -4,7 +4,7 @@ class Solution {
         for (int i = 0; i < grid.length; i++) {
             copy[i] = grid[i].clone();
         }
-        
+
         int res = countInvertedPyramids(grid);
 
         reverse(copy);
