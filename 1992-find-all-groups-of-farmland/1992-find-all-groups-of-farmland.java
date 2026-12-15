@@ -1,3 +1,38 @@
+// Problem: Find All Groups of Farmland
+// Link: https://leetcode.com/problems/find-all-groups-of-farmland/?envType=daily-question&envId=2026-12-15
+// Difficulty: Medium
+
+// Approach:
+//
+// 1. Traverse the entire matrix using two nested loops.
+//
+// 2. Whenever we encounter land[i][j] == 1, we have found
+//    the top-left corner of a farmland group.
+//
+// 3. Initialize an array bottomRight = {i, j} to track
+//    the bottom-right corner of this farmland group.
+//
+// 4. Start DFS from (i, j) to visit all connected land cells.
+//
+// 5. During DFS:
+//    - Check boundaries and whether the current cell is land.
+//    - Update the maximum row and maximum column.
+//    - Mark the visited cell as 0 to avoid visiting it again.
+//    - Explore all four directions: up, down, left and right.
+//
+// 6. After DFS finishes, bottomRight contains the bottom-right
+//    coordinates of the farmland group.
+//
+// 7. Store the result as:
+//       {topRow, leftCol, bottomRow, rightCol}
+//
+// 8. Convert the list of int[] into int[][] and return it.
+
+// T.C.: O(m * n)
+// S.C.: O(m * n) for the DFS recursion stack in the worst case,
+//       excluding the output.
+
+
 class Solution {
 
     private int m, n;
@@ -38,32 +73,3 @@ class Solution {
         dfs(land, row, col - 1, bottomRight);
     }
 }
-
-/*
-    It is question of BFS/DFS
-
-    * 1 represents a hectare of farmland.
-    * These rectangular areas are called groups. No two groups are adjacent, meaning farmland in one group is not four-directionally adjacent to another farmland in a different group.
-    * Find the coordinates of the top left and bottom right corner of each group of farmland. A group of farmland with a top left corner at (r1, c1) and a bottom right corner at (r2, c2) is represented by the 4-length array [r1, c1, r2, c2]
-
-    Approach 1 -> DFS
-     * Start dfs at each cell whose value is 1 and cover full group
-     * The top-left corner is easy to know it is starting dfs cell.
-     * How to remove bottom-right?
-     * Mark as visited during dfs
-
-     Bottom right:
-        Consider ex:
-
-            0 0 0 0 
-            0 1 1 1
-            0 1 1 1
-            0 1 1 1
-            0 0 0 0
-
-        If we start dfs at cell (1, 1) which is top-left corner, and mark full group as visited, for bottom -right if we see it carefully the bottom-right corner coordinates will always be max of row and col i.e. (max r, max c) which is (3, 3), then ans would be [1, 1, 3, 3].
-
-      * So we just need to traverse normally and keep max row and col at each dfs call and each step convert it to 0 to mark as visited.
-
-      ** Same can be done using bfs.
-*/
