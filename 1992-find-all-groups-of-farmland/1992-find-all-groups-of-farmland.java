@@ -5,7 +5,7 @@ class Solution {
     public int[][] findFarmland(int[][] land) {
         m = land.length;
         n = land[0].length;
-        List<List<Integer>> list = new ArrayList<>();
+        List<int[]> list = new ArrayList<>();
 
         for(int i = 0; i < m; i++) {
             for(int j = 0; j < n; j++) {
@@ -14,22 +14,12 @@ class Solution {
 
                     dfs(land, i, j, bottomRight);
 
-                    list.add(new ArrayList<>(Arrays.asList(i, j, bottomRight[0], bottomRight[1])));
+                    list.add(new int[] {i, j, bottomRight[0], bottomRight[1]});
                 }
             }
         }
 
-        int len = list.size();
-        int[][] res = new int[len][4];
-        for(int i = 0; i < len; i++) {
-            List<Integer> row = list.get(i);
-
-            for(int j = 0; j < 4; j++) {
-                res[i][j] = row.get(j);
-            }
-        }
-
-        return res;
+        return list.toArray(new int[list.size()][]);
     }
 
     private void dfs(int[][] land, int row, int col, int[] bottomRight) {
