@@ -7,14 +7,14 @@ class Solution {
         n = land[0].length;
         List<int[]> list = new ArrayList<>();
 
-        for(int i = 0; i < m; i++) {
-            for(int j = 0; j < n; j++) {
-                if(land[i][j] == 1) {
-                    int[] bottomRight = new int[] {i, j};
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (land[i][j] == 1) {
+                    int[] bottomRight = new int[] { i, j };
 
                     dfs(land, i, j, bottomRight);
 
-                    list.add(new int[] {i, j, bottomRight[0], bottomRight[1]});
+                    list.add(new int[] { i, j, bottomRight[0], bottomRight[1] });
                 }
             }
         }
@@ -23,7 +23,7 @@ class Solution {
     }
 
     private void dfs(int[][] land, int row, int col, int[] bottomRight) {
-        if(row < 0 || row >= m || col < 0 || col >= n || land[row][col] == 0) {
+        if (row < 0 || row >= m || col < 0 || col >= n || land[row][col] == 0) {
             return;
         }
 
