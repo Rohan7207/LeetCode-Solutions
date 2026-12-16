@@ -19,23 +19,17 @@ class Solution {
             res = Math.max(res, Math.min(n, currSubLen + 1));
 
             // Explore the merging case.
-            boolean changeLeft = false;
-            boolean changeCurr = false;
-
-            // Case 1: Change nums[i - 1].
+            // Try to Change nums[i - 1] and Change nums[i].
             if(i >= 2) {
-                changeLeft = nums[i - 2] <= nums[i];
-            }
+                boolean changeLeft = (nums[i - 2] <= nums[i]);
 
-            // Case 2: Change nums[i]
-            if(i > 0 && i + 1 < n) {
-                changeCurr = nums[i - 1] <= nums[i + 1];
-            }
+                boolean changeCurr = (i + 1 < n && nums[i - 1] <= nums[i + 1]);
 
-            // If any case is possible we can merge two subarrays.
-            if(changeLeft || changeCurr) {
-                res = Math.max(res, prevSubLen + currSubLen);
-            }
+                // If any case is possible we can merge two subarrays.
+                if(changeLeft || changeCurr) {
+                    res = Math.max(res, prevSubLen + currSubLen);
+                }
+            }             
 
             // Move i to next subarray
             prevSubLen = currSubLen;
