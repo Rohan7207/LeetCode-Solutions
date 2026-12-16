@@ -5,10 +5,10 @@ class Solution {
         int prevSubLen = 0;
         int res = 1; // There can be atleast 1 length increasing subarray
 
-        while(i < n) {
+        while (i < n) {
             // Find len of curr increasing subarray
             int j = i;
-            while(j < n - 1 && nums[j] <= nums[j + 1]) {
+            while (j < n - 1 && nums[j] <= nums[j + 1]) {
                 j++;
             }
 
@@ -20,16 +20,16 @@ class Solution {
 
             // Explore the merging case.
             // Try to Change nums[i - 1] and Change nums[i].
-            if(i >= 2) {
+            if (i >= 2) {
                 boolean changeLeft = (nums[i - 2] <= nums[i]);
 
                 boolean changeCurr = (i + 1 < n && nums[i - 1] <= nums[i + 1]);
 
                 // If any case is possible we can merge two subarrays.
-                if(changeLeft || changeCurr) {
+                if (changeLeft || changeCurr) {
                     res = Math.max(res, prevSubLen + currSubLen);
                 }
-            }             
+            }
 
             // Move i to next subarray
             prevSubLen = currSubLen;
