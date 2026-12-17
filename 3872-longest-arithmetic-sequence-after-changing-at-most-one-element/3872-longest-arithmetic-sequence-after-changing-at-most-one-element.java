@@ -5,8 +5,8 @@ class Solution {
         int len = 2;
 
         // Exploring +1 cases in existing AP Subarrays
-        for(int i = 2; i < n; i++) {
-            if(nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]) {
+        for (int i = 2; i < n; i++) {
+            if (nums[i] - nums[i - 1] == nums[i - 1] - nums[i - 2]) {
                 len++;
             } else {
                 len = 2;
@@ -16,25 +16,25 @@ class Solution {
         }
 
         // Explore merging scenarios.
-        for(int i = 1; i + 1 < n; i++) {
+        for (int i = 1; i + 1 < n; i++) {
             int diff = nums[i + 1] - nums[i - 1];
 
             // Skip odd diff, bcz we can't replace it with any integer to make it AP
-            if(diff % 2 != 0) {
+            if (diff % 2 != 0) {
                 continue;
             }
 
             int d = diff / 2;
-            
+
             // Skip if replacing element is already present at that pos.
-            if(nums[i] == nums[i - 1] + d) {
+            if (nums[i] == nums[i - 1] + d) {
                 continue;
             }
 
             // Explore left part which follows AP with d as common difference
             int left = 1;
-            for(int j = i - 1; j >= 1; j--) {
-                if(nums[j] - nums[j - 1] == d)  {
+            for (int j = i - 1; j >= 1; j--) {
+                if (nums[j] - nums[j - 1] == d) {
                     left++;
                 } else {
                     break;
@@ -43,8 +43,8 @@ class Solution {
 
             // Explore right part which follows AP with d as common difference
             int right = 1;
-            for(int j = i + 1; j + 1 < n; j++) {
-                if(nums[j + 1] - nums[j] == d) {
+            for (int j = i + 1; j + 1 < n; j++) {
+                if (nums[j + 1] - nums[j] == d) {
                     right++;
                 } else {
                     break;
