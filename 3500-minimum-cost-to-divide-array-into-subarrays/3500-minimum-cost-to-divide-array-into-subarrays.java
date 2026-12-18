@@ -1,6 +1,4 @@
 class Solution {
-    private long[] prefixSum, prefixCostSum;
-
     public long minimumCost(int[] nums, int[] cost, int k) {
         // Solve using bottom-up and modified formula which doesn't take i term in it,
         // formula = (prefixSum[0..r] * costSum[l..r]) + (k * costSum[l..n-1]) 
