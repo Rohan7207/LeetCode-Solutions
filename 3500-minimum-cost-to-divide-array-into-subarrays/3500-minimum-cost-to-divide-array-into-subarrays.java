@@ -1,21 +1,17 @@
 class Solution {
-
-    private int n;
-    private long[] memo;
     private long[] prefixSum, prefixCostSum;
 
     public long minimumCost(int[] nums, int[] cost, int k) {
-        // Solve using modified formula which doesn't take i term in it,
+        // Solve using bottom-up and modified formula which doesn't take i term in it,
         // formula = (prefixSum[0..r] * costSum[l..r]) + (k * costSum[l..n-1]) 
         // where costSum[l..n-1] = prefixCost[n-1] - prefixCost[l-1]
-        n = nums.length;
-        memo = new long[n + 1];
-        Arrays.fill(memo, -1);
+        int n = nums.length;
+        long[] dp = new long[n + 1];
 
-        prefixSum = new long[n];
+        long[] prefixSum = new long[n];
         prefixSum[0] = nums[0];
 
-        prefixCostSum = new long[n];
+        long[] prefixCostSum = new long[n];
         prefixCostSum[0] = cost[0];
 
         for (int i = 1; i < n; i++) {
@@ -24,37 +20,93 @@ class Solution {
             prefixCostSum[i] = prefixCostSum[i - 1] + cost[i];
         }
 
-        return solve(0, k);
-    }
+        // Base case:
+        dp[n] = 0;
 
-    private long solve(int l, int k) {
-        if (l == n) {
-            return 0;
+        for(int l = n - 1; l >= 0; l--) {
+
+            long best = Long.MAX_VALUE;
+
+            long costBeforeStart = (l > 0) ? prefixCostSum[l - 1] : 0;
+            long remainingCostSum = prefixCostSum[n - 1] - costBeforeStart; // Sum of cost[l..n-1] 
+
+            for(int r = l; r < n; r++) {
+                // Sum of cost[l..r]
+                long subArrayCostSum = prefixCostSum[r] - costBeforeStart;
+
+                // Total Cost = X + Y
+                long currSubArraySum = (prefixSum[r] * subArrayCostSum) + (k * remainingCostSum);
+
+                best = Math.min(best, currSubArraySum + dp[r + 1]);
+            }
+
+            dp[l] = best;
         }
 
-        if (memo[l] != -1) {
-            return memo[l];
-        }
-
-        long best = Long.MAX_VALUE;
-
-        long costBeforeStart = (l > 0) ? prefixCostSum[l - 1] : 0;
-        long remainingCostSum = prefixCostSum[n - 1] - costBeforeStart; // Sum of cost[l..n-1]
-
-        for (int r = l; r < n; r++) {
-            // Take subarray [l..r]
-            // Sum of cost[l..r]
-            long subCostSum = prefixCostSum[r] - costBeforeStart;
-
-            // Current subarray totalCost => X + Y
-            long currSubCost = (prefixSum[r] * subCostSum) + (k * remainingCostSum);
-
-            best = Math.min(best, currSubCost + solve(r + 1, k));
-        }
-
-        return memo[l] = best;
+        return dp[0];
     }
 }
+
+/*
+    This is recursion code + memoization with modified formula,
+    class Solution {
+
+        private int n;
+        private long[] memo;
+        private long[] prefixSum, prefixCostSum;
+
+        public long minimumCost(int[] nums, int[] cost, int k) {
+            // Solve using modified formula which doesn't take i term in it,
+            // formula = (prefixSum[0..r] * costSum[l..r]) + (k * costSum[l..n-1]) 
+            // where costSum[l..n-1] = prefixCost[n-1] - prefixCost[l-1]
+            n = nums.length;
+            memo = new long[n + 1];
+            Arrays.fill(memo, -1);
+
+            prefixSum = new long[n];
+            prefixSum[0] = nums[0];
+
+            prefixCostSum = new long[n];
+            prefixCostSum[0] = cost[0];
+
+            for (int i = 1; i < n; i++) {
+                prefixSum[i] = prefixSum[i - 1] + nums[i];
+
+                prefixCostSum[i] = prefixCostSum[i - 1] + cost[i];
+            }
+
+            return solve(0, k);
+        }
+
+        private long solve(int l, int k) {
+            if (l == n) {
+                return 0;
+            }
+
+            if (memo[l] != -1) {
+                return memo[l];
+            }
+
+            long best = Long.MAX_VALUE;
+
+            long costBeforeStart = (l > 0) ? prefixCostSum[l - 1] : 0;
+            long remainingCostSum = prefixCostSum[n - 1] - costBeforeStart; // Sum of cost[l..n-1]
+
+            for (int r = l; r < n; r++) {
+                // Take subarray [l..r]
+                // Sum of cost[l..r]
+                long subCostSum = prefixCostSum[r] - costBeforeStart;
+
+                // Current subarray totalCost => X + Y
+                long currSubCost = (prefixSum[r] * subCostSum) + (k * remainingCostSum);
+
+                best = Math.min(best, currSubCost + solve(r + 1, k));
+            }
+
+            return memo[l] = best;
+        }
+    }
+*/
 
 /*
     Got TLE
@@ -271,4 +323,27 @@ class Solution {
                      = costPrefixSum[n - 1] - costPrefixSum[l - 1];
 
         Now we don't need i in solve(),
+
+    For above recursion, bottom up is,
+
+        dp[n + 1];
+
+        // if(l == n) return 0;
+        dp[n] = 0;
+
+        for(int l = n - 1; l >= 0; l--) {
+            long best.. remaining cost same
+
+            for(int r = l; r < n; r++) {
+                same as above.. till best
+
+                // best = Math.min(best, currSubCost + solve(r + 1, k));
+                    best = Math.min(best, currSubCost + dp[r + 1]);  // We need future values of l, so fill dp right to left.
+            }
+
+            dp[l] = best;
+        }
+
+        // return solve(0)
+        return dp[0];
 */
