@@ -23,14 +23,14 @@ class Solution {
         // Base case:
         dp[n] = 0;
 
-        for(int l = n - 1; l >= 0; l--) {
+        for (int l = n - 1; l >= 0; l--) {
 
             long best = Long.MAX_VALUE;
 
             long costBeforeStart = (l > 0) ? prefixCostSum[l - 1] : 0;
             long remainingCostSum = prefixCostSum[n - 1] - costBeforeStart; // Sum of cost[l..n-1] 
 
-            for(int r = l; r < n; r++) {
+            for (int r = l; r < n; r++) {
                 // Sum of cost[l..r]
                 long subArrayCostSum = prefixCostSum[r] - costBeforeStart;
 
