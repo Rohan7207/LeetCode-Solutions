@@ -5,7 +5,9 @@ class Solution {
     private long[] prefixSum, prefixCostSum;
 
     public long minimumCost(int[] nums, int[] cost, int k) {
-        // Lets try brute force first which is O(N ^ 3) and gives TLE
+        // Solve using modified formula which doesn't take i term in it,
+        // formula = (prefixSum[0..r] * costSum[l..r]) + (k * costSum[l..n-1]) 
+        // where costSum[l..n-1] = prefixCost[n-1] - prefixCost[l-1]
         n = nums.length;
         memo = new long[n + 1];
         Arrays.fill(memo, -1);
@@ -36,12 +38,16 @@ class Solution {
 
         long best = Long.MAX_VALUE;
 
+        long costBeforeStart = (l > 0) ? prefixCostSum[l - 1] : 0;
+        long remainingCostSum = prefixCostSum[n - 1] - costBeforeStart; // Sum of cost[l..n-1]
+
         for (int r = l; r < n; r++) {
             // Take subarray [l..r]
-            long X = prefixSum[r] * ((l == 0) ? prefixCostSum[r] : prefixCostSum[r] - prefixCostSum[l - 1]);
-            long Y = k * (prefixCostSum[n - 1] - ((l == 0) ? 0 : prefixCostSum[l - 1]));
+            // Sum of cost[l..r]
+            long subCostSum = prefixCostSum[r] - costBeforeStart;
 
-            long currSubCost = X + Y;
+            // Current subarray totalCost => X + Y
+            long currSubCost = (prefixSum[r] * subCostSum) + (k * remainingCostSum);
 
             best = Math.min(best, currSubCost + solve(r + 1, k));
         }
