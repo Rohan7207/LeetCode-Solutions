@@ -16,7 +16,7 @@ class Solution {
         prefixCostSum = new long[n];
         prefixCostSum[0] = cost[0];
 
-        for(int i = 1; i < n; i++) {
+        for (int i = 1; i < n; i++) {
             prefixSum[i] = prefixSum[i - 1] + nums[i];
 
             prefixCostSum[i] = prefixCostSum[i - 1] + cost[i];
@@ -26,17 +26,17 @@ class Solution {
     }
 
     private long solve(int l, int k) {
-        if(l == n) {
+        if (l == n) {
             return 0;
         }
 
-        if(memo[l] != -1) {
+        if (memo[l] != -1) {
             return memo[l];
         }
 
         long best = Long.MAX_VALUE;
 
-        for(int r = l; r < n; r++) {
+        for (int r = l; r < n; r++) {
             // Take subarray [l..r]
             long X = prefixSum[r] * ((l == 0) ? prefixCostSum[r] : prefixCostSum[r] - prefixCostSum[l - 1]);
             long Y = k * (prefixCostSum[n - 1] - ((l == 0) ? 0 : prefixCostSum[l - 1]));
