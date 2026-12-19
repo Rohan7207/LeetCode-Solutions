@@ -1,20 +1,20 @@
 class Solution {
     public boolean isPrefixString(String s, String[] words) {
-        int i = 0;
         int n = s.length();
+        int idx = 0;
 
-        for(String word : words) {
-            if(i == n) {
-                break;
+        for (String word : words) {
+            if (!s.startsWith(word, idx)) {
+                return false;
             }
 
-            if(!s.startsWith(word, i)) {
-                return false;
-            } 
+            idx += word.length();
 
-            i += word.length();
+            if (idx == n) {
+                return true;
+            }
         }
 
-        return i == n;
+        return false;
     }
 }
