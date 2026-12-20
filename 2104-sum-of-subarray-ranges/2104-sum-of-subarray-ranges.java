@@ -12,8 +12,8 @@ class Solution {
         Stack<Integer> st = new Stack<>();
 
         // Previous Smaller on left
-        for(int i = 0; i < n; i++) {
-            while(!st.isEmpty() && nums[st.peek()] >= nums[i]) {
+        for (int i = 0; i < n; i++) {
+            while (!st.isEmpty() && nums[st.peek()] >= nums[i]) {
                 st.pop();
             }
 
@@ -24,8 +24,8 @@ class Solution {
         st.clear();
 
         // Next Smaller on right side
-        for(int i = n - 1; i >= 0; i--) {
-            while(!st.isEmpty() && nums[st.peek()] > nums[i]) {
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.isEmpty() && nums[st.peek()] > nums[i]) {
                 st.pop();
             }
 
@@ -33,7 +33,7 @@ class Solution {
             st.push(i);
         }
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             long contribution = (long) nums[i] * (i - left[i]) * (right[i] - i);
 
             res += contribution;
@@ -51,8 +51,8 @@ class Solution {
         Stack<Integer> st = new Stack<>();
 
         // Previous maximum on left side
-        for(int i = 0; i < n; i++) {
-            while(!st.isEmpty() && nums[st.peek()] <= nums[i]) {
+        for (int i = 0; i < n; i++) {
+            while (!st.isEmpty() && nums[st.peek()] <= nums[i]) {
                 st.pop();
             }
 
@@ -63,8 +63,8 @@ class Solution {
         st.clear();
 
         // Next maximum on right side
-        for(int i = n - 1; i >= 0; i--) {
-            while(!st.isEmpty() && nums[st.peek()] < nums[i]) {
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.isEmpty() && nums[st.peek()] < nums[i]) {
                 st.pop();
             }
 
@@ -72,7 +72,7 @@ class Solution {
             st.push(i);
         }
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             long contribution = (long) nums[i] * (i - left[i]) * (right[i] - i);
 
             res += contribution;
