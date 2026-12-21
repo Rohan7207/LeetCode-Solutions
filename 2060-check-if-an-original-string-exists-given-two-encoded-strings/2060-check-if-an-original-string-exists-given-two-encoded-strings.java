@@ -20,23 +20,23 @@ class Solution {
 
     private boolean solve(int i, int j, int diff, String s1, String s2) {
         // Base case: both strings are fully processed
-        if(i == m && j == n) {
+        if (i == m && j == n) {
             return diff == 0;
         }
 
-        if(memo[i][j][diff + 999] != -1) {
+        if (memo[i][j][diff + 999] != -1) {
             return memo[i][j][diff + 999] == 1;
         }
 
         // Case: Digits in s1
-        if(i < m && Character.isDigit(s1.charAt(i))) {
+        if (i < m && Character.isDigit(s1.charAt(i))) {
             int num = 0;
 
-            for(int k = i; k < m && k < i + 3 && Character.isDigit(s1.charAt(k)); k++) {
+            for (int k = i; k < m && k < i + 3 && Character.isDigit(s1.charAt(k)); k++) {
                 num = (num * 10) + (s1.charAt(k) - '0');
 
                 // Formed num till i, explore from k + 1
-                if(solve(k + 1, j, diff + num, s1, s2)) {
+                if (solve(k + 1, j, diff + num, s1, s2)) {
                     memo[i][j][diff + 999] = 1;
                     return true;
                 }
@@ -44,14 +44,14 @@ class Solution {
         }
 
         // Case: Digit in s2
-        if(j < n && Character.isDigit(s2.charAt(j))) {
+        if (j < n && Character.isDigit(s2.charAt(j))) {
             int num = 0;
 
-            for(int k = j; k < n && k < j + 3 && Character.isDigit(s2.charAt(k)); k++) {
+            for (int k = j; k < n && k < j + 3 && Character.isDigit(s2.charAt(k)); k++) {
                 num = (num * 10) + (s2.charAt(k) - '0');
 
                 // Formed num till j, explore from k + 1
-                if(solve(i, k + 1, diff - num, s1, s2)) {
+                if (solve(i, k + 1, diff - num, s1, s2)) {
                     memo[i][j][diff + 999] = 1;
                     return true;
                 }
@@ -59,24 +59,24 @@ class Solution {
         }
 
         // Case: s1 has extra unmatched characters, consume a letter from s2
-        if(diff > 0 && j < n && Character.isLetter(s2.charAt(j))) {
-            if(solve(i, j + 1, diff - 1, s1, s2)) {
+        if (diff > 0 && j < n && Character.isLetter(s2.charAt(j))) {
+            if (solve(i, j + 1, diff - 1, s1, s2)) {
                 memo[i][j][diff + 999] = 1;
                 return true;
             }
         }
 
         // Case: s2 has extra unmatched characters, consume a letter from s1
-        if(diff < 0 && i < m && Character.isLetter(s1.charAt(i))) {
-            if(solve(i + 1, j, diff + 1, s1, s2)) {
+        if (diff < 0 && i < m && Character.isLetter(s1.charAt(i))) {
+            if (solve(i + 1, j, diff + 1, s1, s2)) {
                 memo[i][j][diff + 999] = 1;
                 return true;
             }
         }
 
         // Case: Both sides are balanced, character must match
-        if(diff == 0 && i < m && j < n && s1.charAt(i) == s2.charAt(j)) {
-            if(solve(i + 1, j + 1, diff, s1, s2)) {
+        if (diff == 0 && i < m && j < n && s1.charAt(i) == s2.charAt(j)) {
+            if (solve(i + 1, j + 1, diff, s1, s2)) {
                 memo[i][j][diff + 999] = 1;
                 return true;
             }
@@ -322,4 +322,4 @@ Passingcase 0    0    1        x         +1       s1 has created one         "x"
                 Key     ->  Value
                 "i_y_diff"   T/F       means key is combination of i, y and diff.
 
-*/                                                                        
+*/
