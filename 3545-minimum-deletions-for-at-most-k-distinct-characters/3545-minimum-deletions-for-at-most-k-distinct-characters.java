@@ -10,13 +10,13 @@ class Solution {
 
         int distinct = 0;
 
-        for(int f : freq) {
-            if(f > 0) {
+        for (int f : freq) {
+            if (f > 0) {
                 distinct++;
             }
         }
 
-        if(distinct <= k) {
+        if (distinct <= k) {
             return 0;
         }
 
