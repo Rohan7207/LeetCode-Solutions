@@ -6,7 +6,7 @@ class Solution {
 
         long res = 0;
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             int idx = s.charAt(i) - 'a';
 
             int leftStart = i - lastSeen[idx];
