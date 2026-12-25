@@ -1,3 +1,46 @@
+// Problem: Bulb Switcher II
+// Link: https://leetcode.com/problems/bulb-switcher-ii/?envType=daily-question&envId=2026-12-25
+// Difficulty: Medium
+
+// Approach:
+//
+// 1. Initially, all bulbs are ON. Each button press flips
+//    a particular set of bulbs.
+//
+// 2. Pressing the same button twice cancels its effect.
+//    Therefore, only the parity of the number of presses
+//    matters.
+//
+// 3. Bulbs with identical button-effect combinations always
+//    have identical final states.
+//
+// 4. Because the button patterns repeat, we only need to
+//    consider at most three independent bulb positions.
+//    Hence, there can be at most 2^3 = 8 reachable states.
+//
+// 5. Handle special cases:
+//
+//    a. presses == 0:
+//       No button is pressed, so only the original state exists.
+//
+//    b. n == 1:
+//       Only two possible states exist.
+//
+//    c. n == 2:
+//       One press produces 3 states.
+//       Two or more presses can produce all 4 states.
+//
+//    d. n >= 3:
+//       One press  -> 4 possible states.
+//       Two presses -> 7 possible states.
+//       Three or more presses -> 8 possible states.
+//
+// 6. Return the answer using these observations.
+
+// T.C.: O(1)
+// S.C.: O(1)
+
+
 class Solution {
     public int flipLights(int n, int presses) {
         if (presses == 0) {
@@ -23,31 +66,3 @@ class Solution {
         return 8;
     }
 }
-
-/*
-    n = 3  pr = 1  Original state = [1, 1, 1]
-    [0, 0, 0] => press 1
-    [0, 0, 1] =>Can't achieve since we cannot achive this state bcz can do only one press for [1,1,1]
-    [0, 1, 0] => press 3
-    [0, 1, 1] => press 4
-    [1, 0, 0] => can't
-    [1, 0, 1] => press 2
-    [1, 1, 0] => no
-    [1, 1, 1] => Since we should press atleast presses button, so we should try this state also which is not possible.
-
-    Total possible states are = 4
-
-    n = 3   pr = 2  Original = [1, 1, 1]
-
-    [0, 0, 0] => press 1
-    [0, 0, 1] => We can get this with two presses, like change second to 0 by pressing button 2 and then press button 4 to change 1st bulb 1 to 0, so now state is [0, 0, 1] which is required, so 
-        press 2 ->[1, 0, 1] press 4 => [0, 0, 1]
-    [0, 1, 0] => press 3
-    [0, 1, 1] => press 4
-    [1, 0, 0] => press 4 => [0, 1, 1], press 1 => [1, 0, 0]
-    [1, 0, 1] => press 2
-    [1, 1, 0] => press 3 => [0, 1, 0], press 4 => [1, 1, 0]
-    [1, 1, 1] => press 2 => [1, 0, 1], press 2 => [1, 1, 1]
-
-    Means all 8 are possible when presses is 2
-*/
