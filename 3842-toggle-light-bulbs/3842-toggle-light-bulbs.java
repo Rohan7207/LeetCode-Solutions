@@ -8,11 +8,7 @@ class Solution {
         }
 
         List<Integer> res = new ArrayList<>();
-        for (int i = 0; i < 101; i++) {
-            if (freq[i] == 0) {
-                continue;
-            }
-
+        for (int i = 1; i < 101; i++) {
             if (freq[i] % 2 != 0) {
                 res.add(i);
             }
