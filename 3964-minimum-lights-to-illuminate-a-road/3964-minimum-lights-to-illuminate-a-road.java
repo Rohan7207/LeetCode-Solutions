@@ -3,34 +3,34 @@ class Solution {
         int n = lights.length;
         int[] diff = new int[n];
 
-        for(int i = 0; i < n; i++) {
-            if(lights[i] > 0) {
+        for (int i = 0; i < n; i++) {
+            if (lights[i] > 0) {
                 int left = Math.max(0, i - lights[i]);
                 int right = Math.min(n - 1, i + lights[i]);
 
                 diff[left]++;
 
-                if(right + 1 < n) {
+                if (right + 1 < n) {
                     diff[right + 1]--;
                 }
             }
         }
 
-        int currSum = 0;
+        int cumSum = 0;
         int res = 0;
 
         // On the fly on building cummulative sum, we are finding where to add bulbs
-        for(int i = 0; i < n; i++) {
-            currSum += diff[i];
+        for (int i = 0; i < n; i++) {
+            cumSum += diff[i];
 
-            if(currSum == 0) {
+            if (cumSum == 0) {
                 res++;
 
-                currSum = 1;
+                cumSum = 1;
 
                 int right = Math.min(n - 1, i + 2);
 
-                if(right + 1 < n) {
+                if (right + 1 < n) {
                     diff[right + 1]--;
                 }
             }
@@ -154,10 +154,10 @@ class Solution {
 
           diff = {0, 0, 0, 1, 0, 0, -1, 0}
 
-          cumuSum = {0, 0, 0, 1, 1, 1, 0, 0}, We have marked index 3 to 5 efficiently.
+          cumSum = {0, 0, 0, 1, 1, 1, 0, 0}, We have marked index 3 to 5 efficiently.
 
         ** Now lets see how to light up remaining bulbs.
-        - The worst possibility is to put bulbs on each zero position in cumuSum array.
+        - The worst possibility is to put bulbs on each zero position in cumSum array.
         - But this is not necessary, bcz we have told that at each additional bulb it can light up 
         j - 1 to j + 1, So if 0th idx is 0, for minimal requirement we would out bulb at position 1, so that it can light up 0 and 2 index,
 
@@ -167,14 +167,14 @@ class Solution {
 
         // On diff array
         for(int i = 0; i < n; i++) {
-            currSum += diff[i];
+            cumSum += diff[i];
 
             // It needs to lighted up,
-            if(currSum == 0) {
+            if(cumSum == 0) {
                 count++;  // Installed 1 bulb at i + 1, which also illuminates i + 2,
 
                 // So now instead marking the positions as 1, at i, i + 1, i + 2, make currSum as 1, bcz since cumulative sum is 0, by making it as 1, it can skip index i + 1 and i + 2, bcz we need zero values to light up.
-                currSum = 1;  // Helps to light up i + 1 and i + 2.
+                cumSum = 1;  // Helps to light up i + 1 and i + 2.
 
                 // Now this currSum = 1, must be valid only till i + 2 index, bcz it should'nt be carried to next lighted indexes, so find range of this that is r = i + 2,
                 int r = min(n - 1, i + 2);
