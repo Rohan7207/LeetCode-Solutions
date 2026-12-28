@@ -1,6 +1,49 @@
 class Solution {
     public int minLights(int[] lights) {
         int n = lights.length;
+        int[] diff = new int[n];
+
+        for(int i = 0; i < n; i++) {
+            if(lights[i] > 0) {
+                int left = Math.max(0, i - lights[i]);
+                int right = Math.min(n - 1, i + lights[i]);
+
+                diff[left]++;
+
+                if(right + 1 < n) {
+                    diff[right + 1]--;
+                }
+            }
+        }
+
+        int currSum = 0;
+        int res = 0;
+
+        // On the fly on building cummulative sum, we are finding where to add bulbs
+        for(int i = 0; i < n; i++) {
+            currSum += diff[i];
+
+            if(currSum == 0) {
+                res++;
+
+                currSum = 1;
+
+                int right = Math.min(n - 1, i + 2);
+
+                if(right + 1 < n) {
+                    diff[right + 1]--;
+                }
+            }
+        }
+
+        return res;
+    }
+}
+
+/*
+    // Using DAT, above is also DAT (Difference Array Technique) but above updates currSum = 1 and mark range for current installed additional bulb and handle range by marking diff[r + 1] -= 1, this does directly by incrementing i += 3.
+    public int minLights(int[] lights) {
+        int n = lights.length;
         int[] diff = new int[n + 1];
 
         for (int i = 0; i < n; i++) {
@@ -42,7 +85,7 @@ class Solution {
 
         return light;
     }
-}
+*/
 
 /*
     For each position i:
