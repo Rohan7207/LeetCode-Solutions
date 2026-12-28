@@ -3,14 +3,14 @@ class Solution {
         int n = lights.length;
         int[] diff = new int[n + 1];
 
-        for(int i = 0; i < n; i++) {
-            if(lights[i] > 0) {
+        for (int i = 0; i < n; i++) {
+            if (lights[i] > 0) {
                 int left = Math.max(0, i - lights[i]);
                 int right = Math.min(n - 1, i + lights[i]);
 
                 diff[left]++;
 
-                if(right + 1 < n) {
+                if (right + 1 < n) {
                     diff[right + 1]--;
                 }
             }
@@ -19,10 +19,10 @@ class Solution {
         boolean[] vis = new boolean[n];
         int curr = 0;
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             curr += diff[i];
 
-            if(curr > 0) {
+            if (curr > 0) {
                 vis[i] = true;
             }
         }
@@ -30,8 +30,8 @@ class Solution {
         int light = 0;
         int i = 0;
 
-        while(i < n) {
-            if(vis[i]) {
+        while (i < n) {
+            if (vis[i]) {
                 i++;
             } else {
                 light++;
@@ -125,8 +125,23 @@ class Solution {
         // On diff array
         for(int i = 0; i < n; i++) {
             currSum += diff[i];
-            
-            if(currSum == 0)
+
+            // It needs to lighted up,
+            if(currSum == 0) {
+                count++;  // Installed 1 bulb at i + 1, which also illuminates i + 2,
+
+                // So now instead marking the positions as 1, at i, i + 1, i + 2, make currSum as 1, bcz since cumulative sum is 0, by making it as 1, it can skip index i + 1 and i + 2, bcz we need zero values to light up.
+                currSum = 1;  // Helps to light up i + 1 and i + 2.
+
+                // Now this currSum = 1, must be valid only till i + 2 index, bcz it should'nt be carried to next lighted indexes, so find range of this that is r = i + 2,
+                int r = min(n - 1, i + 2);
+
+                // Mark r + 1, as marked currsum range value, So in the flow of above, 
+                At i = 0, mark i + 1 as lighted, so currSum = 1, and r = 2 mark diff[r + 1=3] -= 1, it was 1, and mark as 0, at idx = 1, currSum = 1 + 0, 1 leave, at idx = 2, currSum = 1 + 0, 1 leave, now at idx = 3, currSum = 1 + 0, 1 so leave which was our goal, to mark addition bulb range.
+                if(r + 1 < n) {
+                    diff[r + 1] -= 1;
+                }
+            }
         }
 
 */
