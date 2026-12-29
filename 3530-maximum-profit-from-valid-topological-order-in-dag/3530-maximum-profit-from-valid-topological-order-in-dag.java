@@ -6,14 +6,14 @@ class Solution {
         List<List<Integer>> adj = new ArrayList<>();
         int[] indegree = new int[n];
 
-        memo = new int[1 << n];  // The maxSize 2 ^ n
+        memo = new int[1 << n]; // The maxSize 2 ^ n
         Arrays.fill(memo, -1);
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             adj.add(new ArrayList<>());
         }
 
-        for(int[] edge : edges) {
+        for (int[] edge : edges) {
             int u = edge[0];
             int v = edge[1];
 
@@ -26,11 +26,11 @@ class Solution {
 
     private int solve(int mask, int n, List<List<Integer>> adj, int[] indegree, int[] score) {
         // Base case
-        if(mask == (1 << n) - 1) {
+        if (mask == (1 << n) - 1) {
             return 0;
         }
 
-        if(memo[mask] != -1) {
+        if (memo[mask] != -1) {
             return memo[mask];
         }
 
@@ -39,27 +39,27 @@ class Solution {
 
         int maxProfit = Integer.MIN_VALUE;
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             // Continue if visited
-            if((mask & (1 << i)) != 0) {
+            if ((mask & (1 << i)) != 0) {
                 continue;
             }
 
             // Continue if indegree is not zero
-            if(indegree[i] != 0) {
+            if (indegree[i] != 0) {
                 continue;
             }
-            
+
             // Decrement the curr node children indegree values
-            for(int child : adj.get(i)) {
+            for (int child : adj.get(i)) {
                 indegree[child]--;
             }
 
-            maxProfit = Math.max(maxProfit, (score[i] * pos) + 
-                                solve(mask | (1 << i), n, adj, indegree, score));
+            maxProfit = Math.max(maxProfit, (score[i] * pos) +
+                    solve(mask | (1 << i), n, adj, indegree, score));
 
             // Backtrack or undo the indegree values to explore other possibilities.
-            for(int child : adj.get(i)) {
+            for (int child : adj.get(i)) {
                 indegree[child]++;
             }
         }
@@ -67,6 +67,15 @@ class Solution {
         return memo[mask] = maxProfit;
     }
 }
+
+/*
+T.C = We are visiting 2 ^ n states, and everytime we are visiting node and its child means v + E
+        => O(2 ^ n * (n + E)), where E = n * (n - 1) / 2, means it goes n ^ 2
+        => O(2 ^ n * (n + n ^ 2)) where n ^ 2 is bigger term
+        O(2 ^ n * n ^ 2) which is accepted bcz n is small upto 22.
+
+S.C = O(2 ^ n)
+*/
 
 /*
     Each node has an associated score given in an array score, where score[i] represents the score of node i.
