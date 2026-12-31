@@ -10,11 +10,7 @@ class Solution {
             return u1;
         }
 
-        if (v1 == u2 || v1 == v2) {
-            return v1;
-        }
-
-        return -1;
+        return v1;
     }
 }
 
