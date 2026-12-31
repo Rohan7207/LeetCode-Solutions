@@ -6,11 +6,11 @@ class Solution {
         int u2 = edges[1][0];
         int v2 = edges[1][1];
 
-        if(u1 == u2 || u1 == v2) {
+        if (u1 == u2 || u1 == v2) {
             return u1;
         }
 
-        if(v1 == u2 || v1 == v2) {
+        if (v1 == u2 || v1 == v2) {
             return v1;
         }
 
