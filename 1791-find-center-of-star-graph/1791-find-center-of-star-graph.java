@@ -1,3 +1,34 @@
+// Problem: Find Center of Star Graph
+// Link: https://leetcode.com/problems/find-center-of-star-graph/?envType=daily-question&envId=2026-12-31
+// Difficulty: Easy
+
+// Approach:
+//
+// 1. In a star graph, the center node is connected to every
+//    other node. Therefore, it must appear in every edge.
+//
+// 2. Take the two endpoints of the first edge:
+//       u1 = edges[0][0]
+//       v1 = edges[0][1]
+//
+// 3. Take the two endpoints of the second edge:
+//       u2 = edges[1][0]
+//       v2 = edges[1][1]
+//
+// 4. Since both edges contain the center node, compare
+//    their endpoints.
+//
+// 5. If u1 matches either endpoint of the second edge,
+//    u1 is the center.
+//
+// 6. Otherwise, v1 must be the center.
+//
+// 7. Return the identified center node.
+
+// T.C. : O(1)
+// S.C. : O(1)
+
+
 class Solution {
     public int findCenter(int[][] edges) {
         int u1 = edges[0][0];
@@ -13,26 +44,3 @@ class Solution {
         return v1;
     }
 }
-
-/*
-    public int findCenter(int[][] edges) {
-        int n = edges.length + 1;
-        int[] indegree = new int[n + 1];
-
-        for (int[] edge : edges) {
-            int u = edge[0];
-            int v = edge[1];
-
-            indegree[u]++;
-            indegree[v]++;
-        }
-
-        for (int i = 1; i <= n; i++) {
-            if (indegree[i] == n - 1) {
-                return i;
-            }
-        }
-
-        return -1;
-    }
-*/
