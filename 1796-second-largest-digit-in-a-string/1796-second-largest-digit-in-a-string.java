@@ -1,3 +1,32 @@
+// Problem: Second Largest Digit in a String
+// Link: https://leetcode.com/problems/second-largest-digit-in-a-string/?envType=daily-question&envId=2027-01-02
+// Difficulty: Easy
+
+// Approach:
+//
+// 1. We need to find the second-largest distinct digit
+//    present in the given string.
+//
+// 2. Start iterating through digits from '9' down to '0'.
+//    This ensures we check digits in descending order.
+//
+// 3. For every digit, use indexOf() to check whether
+//    that digit exists in the string.
+//
+// 4. If the digit exists:
+//    - Increment digitsFound.
+//    - Since we are traversing in descending order,
+//      the first distinct digit found is the largest.
+//    - The second distinct digit found is the answer.
+//
+// 5. Return the digit converted to an integer.
+//
+// 6. If fewer than two distinct digits exist, return -1.
+
+// T.C. : O(n + 10) = O(n)
+// S.C. : O(1)
+
+
 class Solution {
     public int secondHighest(String s) {
         int digitsFound = 0;
@@ -15,123 +44,3 @@ class Solution {
         return -1;
     }
 }
-
-/*
-    public int secondHighest(String s) {
-        int n = s.length();
-        int max = -1;
-        int secMax = -1;
-
-        for (int i = 0; i < n; i++) {
-            char ch = s.charAt(i);
-
-            if (Character.isDigit(ch)) {
-                int digit = ch - '0';
-
-                if (digit >= max) {
-
-                    if (max != digit) {
-                        secMax = max;
-                    }
-
-                    max = digit;
-                } else if (digit > secMax) {
-                    secMax = digit;
-                }
-            }
-        }
-
-        return secMax;
-    }
-*/
-
-// Time Complexity: O(10 × n) = O(n)
-// Space Complexity: O(1)
-
-// Scan digits from 9 to 0 and return the second distinct digit that appears in the string.
-
-/*
-    🔑 Key Observation
-
-There are only 10 possible digits, so instead of processing every digit in the string, we can simply check whether each digit from '9' to '0' exists.
-
-✨ Magic Line / Important Line
-if (s.indexOf(c) != -1)
-
-This checks whether the current digit character exists anywhere in the string.
-
-💡 How We Thought to Derive the Solution
-The answer must be one of the digits 0 to 9.
-Iterate from the largest possible digit (9) down to the smallest (0).
-Count the distinct digits that appear.
-The second one encountered is the second largest.
-
-✅ Why It Works
-Scanning from 9 to 0 guarantees digits are visited in descending order.
-indexOf() confirms whether a digit exists at least once.
-Counting only existing digits ensures duplicates do not affect the result.
-The second existing digit encountered is exactly the second largest distinct digit.
-
-🧩 Pattern Recognition
-Enumeration
-Character Processing
-Constant-Sized Search Space
-⭐ Interview Importance
-
-⭐⭐⭐☆☆
-
-This solution demonstrates how to exploit a small fixed domain (10 digits) to avoid extra data structures or sorting.
-
-📚 Similar Problems
-LeetCode 414 – Third Maximum Number
-LeetCode 1796 – Second Largest Digit in a String
-LeetCode 169 – Majority Element
-Frequency / Character Enumeration problems
-*/
-
-/*
-    My solution - 
-      StringBuilder sb = new StringBuilder();
-
-        for(char ch : s.toCharArray()) {
-            if(Character.isDigit(ch)) {
-                sb.append(ch);
-            }
-        }
-
-        int first = Integer.MIN_VALUE;
-        int second = Integer.MIN_VALUE;
-
-        for(int i = 0; i < sb.length(); i++) {
-            int curr = sb.charAt(i) - '0';
-            if(first == curr || second == curr) {
-                continue;
-            }
-
-            if(first < curr) {
-                second = first;
-                first = curr;
-            } else if(second < curr) {
-                second = curr;
-            }
-        }
-
-        if(second == Integer.MIN_VALUE) return -1;
-
-        return second;
-*/
-
-/*
-     int first = -1, second = -1;
-        for(char c : s.toCharArray()){
-            if(c >= '0' && c <= '9'){
-                int n = c - '0';
-                if(n > first){
-                    second = first;
-                    first = n;
-                }
-                else if(n > second && n < first) second = n;
-            }
-        }
-        return second;
-*/
