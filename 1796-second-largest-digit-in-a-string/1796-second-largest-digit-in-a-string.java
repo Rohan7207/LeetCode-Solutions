@@ -7,17 +7,17 @@ class Solution {
         for (int i = 0; i < n; i++) {
             char ch = s.charAt(i);
 
-            if(Character.isDigit(ch)) {
+            if (Character.isDigit(ch)) {
                 int digit = ch - '0';
 
-                if(digit >= max) {
+                if (digit >= max) {
 
-                    if(max != digit) {
+                    if (max != digit) {
                         secMax = max;
                     }
-                    
+
                     max = digit;
-                } else if(digit > secMax) {
+                } else if (digit > secMax) {
                     secMax = digit;
                 }
             }
