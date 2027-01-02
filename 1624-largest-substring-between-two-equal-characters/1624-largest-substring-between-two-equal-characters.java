@@ -6,10 +6,10 @@ class Solution {
 
         int res = -1;
 
-        for(int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) {
             int idx = s.charAt(i) - 'a';
 
-            if(lastSeen[idx] != -1) {
+            if (lastSeen[idx] != -1) {
                 res = Math.max(res, i - lastSeen[idx] - 1);
             } else {
                 lastSeen[idx] = i;
