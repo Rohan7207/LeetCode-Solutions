@@ -1,5 +1,23 @@
 class Solution {
     public int secondHighest(String s) {
+        int digitsFound = 0;
+
+        for (char c = '9'; c >= '0'; c--) {
+            if (s.indexOf(c) != -1) {
+                digitsFound++;
+
+                if (digitsFound == 2) {
+                    return c - '0';
+                }
+            }
+        }
+
+        return -1;
+    }
+}
+
+/*
+    public int secondHighest(String s) {
         int n = s.length();
         int max = -1;
         int secMax = -1;
@@ -24,24 +42,6 @@ class Solution {
         }
 
         return secMax;
-    }
-}
-
-/*
-    public int secondHighest(String s) {
-        int digitsFound = 0;
-
-        for (char c = '9'; c >= '0'; c--) {
-            if (s.indexOf(c) != -1) {
-                digitsFound++;
-
-                if (digitsFound == 2) {
-                    return c - '0';
-                }
-            }
-        }
-
-        return -1;
     }
 */
 
@@ -90,7 +90,7 @@ Frequency / Character Enumeration problems
 */
 
 /*
-My solution - 
+    My solution - 
       StringBuilder sb = new StringBuilder();
 
         for(char ch : s.toCharArray()) {
@@ -120,6 +120,7 @@ My solution -
 
         return second;
 */
+
 /*
      int first = -1, second = -1;
         for(char c : s.toCharArray()){
